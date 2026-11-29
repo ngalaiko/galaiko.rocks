@@ -2,6 +2,7 @@
 title: "/blogroll/"
 ---
 
+- [Knowember 2026](https://brandons-journal.com/post/knowember-2026)
 - [Odds & Ends: November 28th, 2026](https://brandons-journal.com/post/odds-ends-november-28th-2026)
 - [Ссылки #418](https://www.juev.org/2026/11/28/weblinks-418/)
 - [Ad Libertatem Petendam](https://stevedylan.dev/posts/ad-libertatem-petendam/)
@@ -20,7 +21,6 @@ title: "/blogroll/"
 - [Платное MCP — самое тупое решение Фигмы](https://ilyabirman.ru/meanwhile/all/paid-figma-mcp-is-dumb/)
 - [On Assholes](https://manuelmoreale.com/thoughts/on-assholes)
 - [How Proton (Mail / VPN...) are rewriting their cross-platform apps in Rust to reduce costs and improve security for millions of people](https://kerkour.com/rust-at-proton)
-- [The Simple Joy of Nintendo](https://brandons-journal.com/post/the-simple-joy-of-nintendo)
 - [When science communicators spread misinformation](https://sunshowers.io/posts/science-communicator-misinformation/)
 - [Несколько простых доработок Flying Bear S1](https://eax.me/2026/2026-11-25-flying-bear-s1-mods.html)
 - [Old underwear](https://basic.bearblog.dev/old-underwear/)
