@@ -43,25 +43,6 @@ jobs:
         run: gh pr merge ${{ steps.cpr-records.outputs.pull-request-number }} --rebase
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-  blogroll:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-      - uses: astral-sh/setup-uv@v5
-      - run: uv run ./scripts/update/blogroll.py
-      - id: cpr-blogroll
-        uses: peter-evans/create-pull-request@v5
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          branch: update-blogroll-${{ github.run_number }}
-          title: "Update blogroll"
-          body: "Automated update of blogroll data"
-      - if: steps.cpr-blogroll.outputs.pull-request-number
-        run: gh pr merge ${{ steps.cpr-blogroll.outputs.pull-request-number }} --rebase
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
   ledger:
     runs-on: ubuntu-latest
     steps:
