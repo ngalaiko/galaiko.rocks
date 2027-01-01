@@ -13,6 +13,7 @@ dependencies:
   - openssh
   - coreutils
   - uv
+  - python313
   - github:NixOS/nixpkgs/a033e66ab94a6bedf2c3d58d93a36319d3cbbbaf#ledger
 steps:
   - name: Update movies, records and places
@@ -23,4 +24,4 @@ steps:
       GIT_LFS_SKIP_SMUDGE=1 git clone --single-branch --branch master "$TANGLED_REPO_URL" site
       cd site
       test "$(git rev-parse HEAD)" = "$TANGLED_SHA"
-      bash scripts/ci/update.sh
+      UV_PYTHON_DOWNLOADS=never bash scripts/ci/update.sh
