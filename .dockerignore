@@ -1,4 +1,6 @@
 .git
+.jj
+finance
 ledger
 venv
 build

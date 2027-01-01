@@ -1,0 +1,36 @@
+when:
+  - event: push
+    branch: master
+  - event: manual
+  - event: schedule
+    schedule:
+      - cron: "0 1 * * *"
+engine: microvm
+image: nixos
+clone:
+  skip: true
+dependencies:
+  - git
+  - git-lfs
+  - coreutils
+  - flyctl
+steps:
+  - name: Fetch and verify media
+    command: |
+      set -eu
+      test "$TANGLED_REF" = refs/heads/master
+      unset GITHUB_MIRROR_KEY_B64 SITE_WRITER_KEY_B64 DISCOGS_API_KEY FLY_API_TOKEN
+      unset FINANCE_REPO_DID
+      GIT_LFS_SKIP_SMUDGE=1 git clone --single-branch --branch master "$TANGLED_REPO_URL" site
+      cd site
+      test "$(git rev-parse HEAD)" = "$TANGLED_SHA"
+      . scripts/ci/lfs.sh
+      git lfs pull
+      git lfs fsck
+  - name: Deploy to Fly
+    command: |
+      set -eu
+      unset GITHUB_MIRROR_KEY_B64 SITE_WRITER_KEY_B64 DISCOGS_API_KEY LFS_PASSWORD
+      unset FINANCE_REPO_DID
+      cd site
+      flyctl deploy --remote-only

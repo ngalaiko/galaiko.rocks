@@ -43,7 +43,7 @@ def main(file, output):
     try:
         ledger_output = subprocess.check_output(command, stderr=subprocess.STDOUT)
     except subprocess.CalledProcessError as e:
-        raise Exception(e.output.decode())
+        raise RuntimeError(f"ledger failed with exit code {e.returncode}") from None
 
     rows = list(csv.reader(io.StringIO(ledger_output.decode())))
 

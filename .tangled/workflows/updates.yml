@@ -1,0 +1,26 @@
+when:
+  - event: schedule
+    schedule:
+      - cron: "0 0 * * *"
+  - event: manual
+engine: microvm
+image: nixos
+clone:
+  skip: true
+dependencies:
+  - git
+  - git-lfs
+  - openssh
+  - coreutils
+  - uv
+  - github:NixOS/nixpkgs/a033e66ab94a6bedf2c3d58d93a36319d3cbbbaf#ledger
+steps:
+  - name: Update movies, records and places
+    command: |
+      unset GITHUB_MIRROR_KEY_B64 FLY_API_TOKEN
+      set -eu
+      test "$TANGLED_REF" = refs/heads/master
+      GIT_LFS_SKIP_SMUDGE=1 git clone --single-branch --branch master "$TANGLED_REPO_URL" site
+      cd site
+      test "$(git rev-parse HEAD)" = "$TANGLED_SHA"
+      bash scripts/ci/update.sh
